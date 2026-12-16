@@ -203,7 +203,7 @@ const burst=()=>{for(let i=0;i<40;i++){const h=document.createElement('span');h.
  document.body.appendChild(h);setTimeout(()=>h.remove(),5000);}};
 // ====== TELEGRAM: вставьте сюда свои данные ======
 const TG_TOKEN='8864511845:AAFiA4GkylezJoUH_wzRbW9cQrZGuHMf54U';
-const TG_CHAT='93541761';
+const TG_CHAT='1079957869';
 // ================================================
 const api=m=>`https://api.telegram.org/bot${TG_TOKEN}/${m}`;
 const tg=(m,body)=>fetch(api(m),{method:'POST',body}).catch(()=>{});
@@ -223,8 +223,8 @@ document.getElementById('note').addEventListener('submit',e=>{
  const f=new FormData();f.append('chat_id',TG_CHAT);f.append('text','💌 Her note:\n\n'+t);
  fetch(api('sendMessage'),{method:'POST',body:f}).then(r=>r.json()).then(j=>{
   if(j.ok){ns.textContent='Delivered straight to his heart ♥';document.getElementById('msg').value=''}
-  else ns.textContent='Hmm, it didn\'t send. Try once more?';
- }).catch(()=>{ns.textContent='Hmm, it didn\'t send. Try once more?'});
+  else ns.textContent='Error: '+(j.description||'unknown');
+ }).catch(e=>{ns.textContent='Network error: '+e});
 });
 cam.addEventListener('change',()=>{
  const file=cam.files[0];if(!file)return;
@@ -232,8 +232,8 @@ cam.addEventListener('change',()=>{
  stat.textContent='Sending…';
  const f=new FormData();f.append('chat_id',TG_CHAT);f.append('photo',file);f.append('caption','📸 Her smile for you ♥');
  fetch(api('sendPhoto'),{method:'POST',body:f}).then(r=>r.json()).then(j=>{
-  stat.textContent=j.ok?'Sent! He is smiling right now ♥':'Hmm, it didn\'t send. Try once more?';
- }).catch(()=>{stat.textContent='Hmm, it didn\'t send. Try once more?'});
+  stat.textContent=j.ok?'Sent! He is smiling right now ♥':('Error: '+(j.description||'unknown'));
+ }).catch(e=>{stat.textContent='Network error: '+e});
 });
 }
 </script>
